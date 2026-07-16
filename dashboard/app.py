@@ -451,7 +451,7 @@ def main():
                 fake_rate = (st.session_state['fake_count'] / st.session_state['total_scans']) * 100
                 st.metric("Fake Rate", f"{fake_rate:.0f}%")
 
-        if st.button("🔄 Reset Session", use_container_width=True):
+        if st.button("🔄 Reset Session", width="stretch"):
             st.session_state['total_scans'] = 0
             st.session_state['fake_count'] = 0
             st.session_state['real_count'] = 0
@@ -476,7 +476,7 @@ def render_case_archive(t):
             cases = json.load(f)
             if cases:
                 df = pd.DataFrame(cases)
-                st.dataframe(df, use_container_width=True)
+                st.dataframe(df, width="stretch")
             else:
                 st.info("No cases archived yet.")
     else:
@@ -509,7 +509,7 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
             st.info("Awaiting video input...")
         else:
             run_video_scan = st.button("[ EXECUTE VIDEO FORENSIC SCAN ]",
-                type="primary", use_container_width=True, key="video_btn")
+                type="primary", width="stretch", key="video_btn")
 
             if run_video_scan:
                 st.markdown("<hr>", unsafe_allow_html=True)
@@ -569,39 +569,39 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
                 with r1_3:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>TRUST SCORE</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_trust_score_gauge(v_prob, t), use_container_width=True)
+                        st.plotly_chart(get_trust_score_gauge(v_prob, t), width="stretch")
 
                 r2_1, r2_2 = st.columns([1, 2])
                 with r2_1:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>RISK DISTRIBUTION</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_donut(f_probs, t), use_container_width=True)
+                        st.plotly_chart(get_donut(f_probs, t), width="stretch")
                 with r2_2:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>MODEL CONFIDENCE</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_metrics_bar(metrics, t), use_container_width=True)
+                        st.plotly_chart(get_metrics_bar(metrics, t), width="stretch")
 
                 r3_1, r3_2 = st.columns([1.5, 1])
                 with r3_1:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>FRAME TIMELINE</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_timeline(f_probs, timestamps, t), use_container_width=True)
+                        st.plotly_chart(get_timeline(f_probs, timestamps, t), width="stretch")
                 with r3_2:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>ANOMALY DISTRIBUTION</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_anomaly_bar(f_probs, timestamps, t), use_container_width=True)
+                        st.plotly_chart(get_anomaly_bar(f_probs, timestamps, t), width="stretch")
 
                 r4_1, r4_2 = st.columns([1.5, 1])
                 with r4_1:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>AUDIO FORENSICS</div>", unsafe_allow_html=True)
-                        st.plotly_chart(generate_audio_check(v_prob, timestamps, t), use_container_width=True)
+                        st.plotly_chart(generate_audio_check(v_prob, timestamps, t), width="stretch")
                 with r4_2:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>GLOBAL TAMPERING MAP</div>", unsafe_allow_html=True)
                         tamp_map = generate_tampering_map(faces, cams)
                         if tamp_map is not None:
-                            st.image(tamp_map, use_container_width=True)
+                            st.image(tamp_map, width="stretch")
 
                 with st.container(border=True):
                     st.markdown("<div class='section-title'>FORENSIC INTELLIGENCE LAYER (GRAD-CAM EXPLAINABILITY)</div>", unsafe_allow_html=True)
@@ -649,10 +649,10 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
         if uploaded_image:
             c_anal, c_img = st.columns([1, 1])
             with c_img:
-                st.image(uploaded_image, caption="Uploaded Image", use_container_width=True)
+                st.image(uploaded_image, caption="Uploaded Image", width="stretch")
             with c_anal:
                 run_image_scan = st.button("[ EXECUTE IMAGE FORENSIC SCAN ]",
-                    type="primary", use_container_width=True, key="image_btn")
+                    type="primary", width="stretch", key="image_btn")
 
             if run_image_scan:
                 st.markdown("<hr>", unsafe_allow_html=True)
@@ -700,14 +700,14 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
                 with r1_3:
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>TRUST SCORE</div>", unsafe_allow_html=True)
-                        st.plotly_chart(get_trust_score_gauge(v_prob, t), use_container_width=True)
+                        st.plotly_chart(get_trust_score_gauge(v_prob, t), width="stretch")
 
                 with st.container(border=True):
                     st.markdown("<div class='section-title'>SPATIAL TAMPERING MAP (GRAD-CAM)</div>", unsafe_allow_html=True)
                     cam_overlay = draw_heatmap(img_result["face_img"], img_result["cam"], alpha=0.55)
                     ev_img_path = os.path.join(suspicious_dir, f"img_{case_id}.jpg")
                     cv2.imwrite(ev_img_path, cv2.cvtColor(cam_overlay, cv2.COLOR_RGB2BGR))
-                    st.image(cam_overlay, use_container_width=True)
+                    st.image(cam_overlay, width="stretch")
                     pdf_path = report_gen.generate_pdf(case_id, uploaded_image.name, prediction_text,
                         v_prob*100, risk_type, threat_level, trust_score, recommended_action,
                         evidence_images=[ev_img_path])
@@ -727,7 +727,7 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
         if uploaded_audio:
             st.audio(uploaded_audio)
             run_audio_scan = st.button("[ EXECUTE AUDIO FORENSIC SCAN ]",
-                type="primary", use_container_width=True, key="audio_btn")
+                type="primary", width="stretch", key="audio_btn")
 
             if run_audio_scan:
                 st.markdown("<hr>", unsafe_allow_html=True)
@@ -780,11 +780,11 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
                     with r1_3:
                         with st.container(border=True):
                             st.markdown("<div class='section-title'>TRUST SCORE</div>", unsafe_allow_html=True)
-                            st.plotly_chart(get_trust_score_gauge(v_prob, t), use_container_width=True)
+                            st.plotly_chart(get_trust_score_gauge(v_prob, t), width="stretch")
 
                     with st.container(border=True):
                         st.markdown("<div class='section-title'>VOCAL SIGNAL ANALYSIS</div>", unsafe_allow_html=True)
-                        st.plotly_chart(generate_audio_check(v_prob, [], t), use_container_width=True)
+                        st.plotly_chart(generate_audio_check(v_prob, [], t), width="stretch")
                         pdf_path = report_gen.generate_pdf(case_id, uploaded_audio.name, prediction_text,
                             v_prob*100, risk_type, threat_level, trust_score, recommended_action)
                         with open(pdf_path, "rb") as f:
@@ -873,7 +873,7 @@ def render_forensic_lab(config, model, device, results_dir, suspicious_dir,
                     cv2.putText(display_frame, f"SYNTHGUARD: {status_text}",
                         (20, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.7, status_color, 2)
 
-                    video_placeholder.image(display_frame, channels="RGB", use_container_width=True)
+                    video_placeholder.image(display_frame, channels="RGB", width="stretch")
 
                     v_score = res['video_risk'] * 100
                     a_score = res['audio_risk'] * 100
