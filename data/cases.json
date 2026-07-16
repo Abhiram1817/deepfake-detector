@@ -537,5 +537,71 @@
         "Threat Level": "LOW",
         "Trust Score": 100.0,
         "Action": "Do not circulate. Save as evidence."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:02:58",
+        "Filename": "dummy_fake_1.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 2.67,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 97.33,
+        "Action": "Media is certified authentic. No action required."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:21:09",
+        "Filename": "dummy_real_3.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 1.51,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 98.49,
+        "Action": "Media is certified authentic. No action required."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:21:31",
+        "Filename": "dummy_fake_2.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 2.67,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 97.33,
+        "Action": "Media is certified authentic. No action required."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:22:07",
+        "Filename": "dummy_fake_2.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 2.67,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 97.33,
+        "Action": "Media is certified authentic. No action required."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:23:10",
+        "Filename": "dummy_real_4.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 1.51,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 98.49,
+        "Action": "Media is certified authentic. No action required."
+    },
+    {
+        "Case ID": "CID-7B4F855F",
+        "Timestamp": "2026-07-16 12:24:52",
+        "Filename": "dummy_fake_1.mp4",
+        "Prediction": "AUTHENTIC",
+        "Confidence": 2.67,
+        "Risk Type": "No Immediate Risk (Authentic)",
+        "Threat Level": "LOW",
+        "Trust Score": 97.33,
+        "Action": "Media is certified authentic. No action required."
     }
 ]
